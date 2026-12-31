@@ -1,0 +1,18 @@
+{
+  "groups": [
+    {
+      "id": "execution",
+      "title": "Execution research",
+      "description": "Testing a Bitcoin market-making rule on five-minute markets."
+    }
+  ],
+  "docs": [
+    {
+      "path": "docs/research/markouts.md",
+      "title": "Testing a five-second market-making signal",
+      "group": "execution",
+      "date": "2026-11-11",
+      "summary": "A forward test across 1,116 markets found that the simulated advantage faded by settlement."
+    }
+  ]
+}

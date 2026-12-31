@@ -1,0 +1,15 @@
+{
+  "schedule": "0 */1 * * * *",
+  "symbol": "btc/usd",
+  "dataStreamsUrl": "https://api.dataengine.chain.link",
+  "feeds": [
+    {
+      "windowSeconds": 30,
+      "feedId": "0x0002e6b03af5a87b65f4c5c0c8eaf6027e4156f467cd16bdcf8a5b4347f9c087"
+    },
+    {
+      "windowSeconds": 60,
+      "feedId": "0x0002ee6757e8822c00d273bc340fc24c9cafe123a4ff2ea1dbdb31944bc7d95f"
+    }
+  ]
+}

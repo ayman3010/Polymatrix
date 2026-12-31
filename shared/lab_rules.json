@@ -1,0 +1,269 @@
+{
+  "_about": "Plain description of each strategy-lab rule in server/_workers/services/strategies/lab/rules.py, shown on the bot page. Add an entry when you add a rule (tests/test_lab_rule_descriptions.py checks this). {coin}, {window} and {usdc} are filled in from the bot.",
+  "common": {
+    "taker": "Taker: buys at the ask and pays the taker fee. The order lands 0.25 s after the decision. At most one buy per window, held to resolution.",
+    "maker": "Maker: rests post-only bids and earns the maker rebate. Paper fills join the back of the queue and fill on trade prints. At the stop time it cancels all bids. Fills are held to resolution."
+  },
+  "rules": {
+    "coinflip": {
+      "kind": "taker",
+      "title": "Coin flip (control)",
+      "does": "Buys one side of the {coin} {window} market picked at random, if its ask is 5 to 95c. {usdc} per buy.",
+      "when": "30 s to 40 s after the open.",
+      "why": "Control with no signal: the result shows the cost of the fee and the spread alone."
+    },
+    "streak": {
+      "kind": "taker",
+      "title": "Streak",
+      "does": "Buys the side that won the previous {coin} {window} window, if its ask is 30 to 70c. {usdc} per buy.",
+      "when": "20 s to 60 s after the open.",
+      "why": "Classic serial correlation between windows."
+    },
+    "reverse": {
+      "kind": "taker",
+      "title": "Reverse",
+      "does": "Buys the side that lost the previous {coin} {window} window, if its ask is 30 to 70c. {usdc} per buy.",
+      "when": "20 s to 60 s after the open.",
+      "why": "Classic mean reversion between windows."
+    },
+    "momentum": {
+      "kind": "taker",
+      "title": "Momentum",
+      "does": "Waits for a Binance {coin} move of at least 2 sigma (and at least 2 bp) in 30 s. Then buys the side the move favours, if its ask is 25 to 75c. {usdc} per buy.",
+      "when": "30 s after the open to 60 s before the end.",
+      "why": "Classic short-term momentum."
+    },
+    "fade": {
+      "kind": "taker",
+      "title": "Fade",
+      "does": "Waits for a Binance {coin} move of at least 2 sigma (and at least 2 bp) in 30 s. Then buys the side against the move, if its ask is 20 to 75c. {usdc} per buy.",
+      "when": "30 s after the open to 60 s before the end.",
+      "why": "Classic contrarian bet on a short-term move."
+    },
+    "fairvalue": {
+      "kind": "taker",
+      "title": "Fair value",
+      "does": "Computes the chance of Up from the Chainlink price and its end-of-window average (TWAP). Buys the side whose fair value is at least 5c above its ask plus the fee (ask 5 to 95c). {usdc} per buy.",
+      "when": "30 s after the open to 30 s before the end.",
+      "why": "known-edges H2: the market is calibrated but not sharp."
+    },
+    "openfair": {
+      "kind": "taker",
+      "title": "Opening fair value",
+      "does": "Same fair value as the fair-value bot, moved by the latest Binance {coin} price (Binance leads Chainlink). Buys the side whose fair value is at least 2c above its ask plus the fee (ask 5 to 95c). {usdc} per buy.",
+      "when": "3 s to 45 s after the open.",
+      "why": "known-edges H5: drift at the open, because the strike is the average of the minute before the open."
+    },
+    "lastsec": {
+      "kind": "taker",
+      "title": "Last seconds",
+      "does": "Uses the fair value with the Binance {coin} lead. Buys the side whose fair value is at least 1c above its ask plus the fee, if its ask is 50 to 99c. {usdc} per buy.",
+      "when": "10 s to 4 s before the end.",
+      "why": "exchange-lead-twap: the best measured edge, but it gets smaller over time."
+    },
+    "fav8090": {
+      "kind": "taker",
+      "title": "80 to 90c favourite",
+      "does": "Buys the favourite when its ask is 80 to 90c. {usdc} per buy.",
+      "when": "60 s to 45 s before the end.",
+      "why": "edge-return: the market-only lead."
+    },
+    "prewindow": {
+      "kind": "maker",
+      "title": "Pre-window bids",
+      "does": "Bids on both sides of the {coin} {window} market, 2c under each side's mid, while the mid is 20 to 80c and the spread is 3c or less. One {usdc} clip per side, so a filled pair costs at most 96c.",
+      "when": "5 min before the open until the open.",
+      "why": "Wallet study (artifact-takeaways #1)."
+    },
+    "deepmaker": {
+      "kind": "maker",
+      "title": "Two-sided ladder",
+      "does": "Bids on both sides 2c under each side's mid, while the mid is 20 to 80c and the spread is 3c or less. If Binance {coin} moves 3 bp in 2 s, it pulls the stale side for 5 s. At most one unpaired {usdc} clip is open, and at most 4 clips per side. {scratch}",
+      "when": "15 s after the open to 75 s before the end.",
+      "why": "The \"almach\" wallets. With the 3c exit it lost 3.3% per $ against 33.2% without it (common period). The exit is a setting of each bot."
+    },
+    "spotbid": {
+      "kind": "maker",
+      "title": "Bid after a spot move",
+      "does": "After a Binance {coin} move of at least 1.5 sigma (and 1.5 bp) in 5 s, bids at the best bid of the side the move favours, for 10 s, if that bid is 20 to 80c. One {usdc} clip per window. {scratch}",
+      "when": "15 s after the open to 60 s before the end.",
+      "why": "Top-trader study (+1.9% on the holdout). The exit is a setting of each bot."
+    },
+    "favbid": {
+      "kind": "maker",
+      "title": "Favourite bid",
+      "does": "Bids at the favourite's best bid when that bid is 90 to 97c. One {usdc} clip per window.",
+      "when": "120 s to 20 s before the end.",
+      "why": "Top-trader study (+0.6% on the holdout)."
+    },
+    "calmbid": {
+      "kind": "maker",
+      "title": "Calm-book bid",
+      "does": "When the spread is 1c and Binance {coin} moved less than 2 bp in 2 s, bids on the side whose fair value (Chainlink with the Binance lead) is 60c or more. The bid is the best bid, but at least 2c under fair value. One {usdc} clip per window.",
+      "when": "30 s after the open to 30 s before the end.",
+      "why": "edge-return round 2: the calm-book lead (+6.6% in the test week)."
+    },
+    "spot10": {
+      "kind": "maker",
+      "title": "Bid while a 10 s move lasts",
+      "does": "While the Binance {coin} move over the last 10 s is above 2.2 bp (the BTC 90th percentile), bids at the best bid of the side the move favours. It pulls the bid when the move fades. One {usdc} clip per side. Only BTC has a threshold; other coins never bid. {min_bid}{scratch}",
+      "when": "From the open to 3 s before the end.",
+      "why": "top-traders-week exact rule (+2.9% on 5m, +6.9% on 15m, filled bids only). The backtest that counts unfilled bids gives about -5% per $. One-day ranking (Oct 14): spot10 fills under 55c lost 8.4% per $, at 55c or more they won 5.4%. Three-day ranking (Oct 16): lab maker fills at 1 to 9c lost 38.8% per $. The lowest bid and the exit are settings of each bot."
+    },
+    "fav90": {
+      "kind": "maker",
+      "title": "90c+ favourite bid",
+      "does": "Bids at the best bid of the side whose bid is 90 to 99c. One {usdc} clip per window.",
+      "when": "60 s to 3 s before the end.",
+      "why": "top-traders-week exact rule (BTC 15m +1.4%, t 6.1). The backtest that counts unfilled bids gives about -11% per $ on 15m."
+    },
+    "hourmaker": {
+      "kind": "maker",
+      "title": "Hourly two-sided maker",
+      "does": "Computes the chance that the Binance {coin} candle of the window closes at or above its open (Binance only). Bids on both sides 2c under that fair value, never above the best bid, and keeps a bid in place while it stays 1 to 3c under fair. Quotes a side only while its fair value is 15 to 85c. After a 10 s Binance move above 2.2 bp, it pulls the side the move goes against for 10 s. At most one unpaired {usdc} clip is open, and at most 4 clips per side.",
+      "when": "1 min after the open to 15 min before the end.",
+      "why": "longer-timeframes: hourly markets settle on the Binance 1h candle, and maker bids lost less on 1h than on 5m and 15m."
+    },
+    "hourpair": {
+      "kind": "maker",
+      "title": "Hourly round trip",
+      "does": "Same quotes as the hourly two-sided maker, but one {usdc} clip per side. After one side fills, the other side bids up to 1c under fair value, under the ask, so the pair costs at most 99c. At the stop time, if only one side filled, it buys the other side at the ask (taker) so the window ends paired.",
+      "when": "1 min after the open to 15 min before the end. The closing buy is at the stop time.",
+      "why": "longer-timeframes: trade the hourly quotes as round trips."
+    },
+    "trailing": {
+      "kind": "taker",
+      "title": "Trailing side at 30 to 45c",
+      "does": "Buys the side whose ask is 30 to 45c (the side that trails). {usdc} per buy.",
+      "when": "From 2/15 to 12/15 of the window: minute 2 to minute 12 of a 15m window, 40 s to 240 s of a 5m window.",
+      "why": "top-traders-week: takers of the trailing side at 30 to 45c made +24% per $ on BTC 15m (t 2.7). Takers of the leader at 55 to 70c lost 14%, and the lab's own fills at 55 to 70c lose too."
+    },
+    "trailbid": {
+      "kind": "maker",
+      "title": "Trailing-side bid at {band_low} to {band_high}c",
+      "does": "Bids at the best bid of the side whose bid is {band_low} to {band_high}c. After a 10 s Binance {coin} move above 2.2 bp against that side, it pulls the bid for 10 s. One {usdc} clip per window.",
+      "when": "From 2/15 to 12/15 of the window: minute 2 to minute 12 of a 15m window.",
+      "why": "top-traders-week: maker buys at 10 to 30c made +9.8% per $ and at 30 to 45c +5.7%, positive in both halves of the week. Filled bids only, so an upper bound. Three-day ranking (Oct 16): fills at 30 to 45c made +27.8% per $ (83 fills), at 10 to 30c -12.6% (192 fills). The band is a setting of each bot (default 10 to 45c)."
+    },
+    "btclead": {
+      "kind": "maker",
+      "title": "Alt bid on a BTC move",
+      "does": "While the Binance BTC move over the last 10 s is above 2.2 bp, and the {coin} move over the same 10 s is still below its own median (the {coin} book has not repriced yet), bids at the best bid of the side the BTC move favours. One {usdc} clip per side.",
+      "when": "From the open to 3 s before the end.",
+      "why": "known-edges H7: BTC leads the alts by seconds, and thin alt books reprice late. Bids on the coin's own move lost 4 to 12% per $ on ETH and SOL in the backtest."
+    },
+    "hourfav": {
+      "kind": "maker",
+      "title": "Hourly 90c+ favourite bid",
+      "does": "Bids at the best bid of the side whose bid is 90 to 99c. One {usdc} clip per window. Skips weekends and the hours 00:00 to 06:00 UTC.",
+      "when": "60 s to 3 s before the end of the hour.",
+      "why": "The hourly market settles on the last Binance print, so the favourite in the last minute is nearly known. top-traders-week: this bid was about break-even on 1h with unfilled bids counted, against -11% on 15m."
+    },
+    "hourend": {
+      "kind": "taker",
+      "title": "Hourly end game",
+      "does": "In the last 10 s of the hour, computes the chance that the Binance {coin} candle closes at or above its open (Binance only). Buys the side whose fair value is at least 1c above its ask plus the fee, if its ask is 50 to 99c. {usdc} per buy. Skips weekends and the hours 00:00 to 06:00 UTC.",
+      "when": "10 s to 1 s before the end of the hour.",
+      "why": "The hourly settlement is one Binance print: no oracle lag and no TWAP, so the Binance feed is the truth. The last-seconds bots on 5m and 15m fight the TWAP lock; the 1h close has none."
+    },
+    "lastprint": {
+      "kind": "taker",
+      "title": "Final print",
+      "does": "In the last 3 s, uses the TWAP fair value with the Binance {coin} lead. When a side's fair value is 99.5c or more, buys it at any ask of 50 to 99.5c that leaves a profit after the fee. {usdc} per buy.",
+      "when": "3 s to 0.5 s before the end.",
+      "why": "exchange-lead-twap: the outcome is fixed about 3 s before the end and the book still trades for 1 to 2 s. The 3 to 1 s slice made 10 to 14c per share in the test week. The bot measures the fill rate at our latency."
+    },
+    "nested": {
+      "kind": "taker",
+      "title": "Nested 5m window bound",
+      "does": "In the last 5 minutes of a 15m window, reads the 15m strike K15 and the strike K5 of the 5m window that ends at the same time (both settle on the same end TWAP). If K15 <= K5, Up in 5m implies Up in 15m, so the 15m Up token is worth at least the 5m Up token: buys 15m Up when the 5m Up bid is at least 1c above the 15m Up ask plus the fee. Mirror for Down when K15 > K5. {usdc} per buy.",
+      "when": "295 s to 3 s before the end (15m windows only).",
+      "why": "known-edges H3 and literature-next 6.1, not tested before: a bound between two prices on one settlement, no model."
+    },
+    "nestbid": {
+      "kind": "maker",
+      "title": "Bid under the 5m-implied fair value",
+      "does": "In the last 5 minutes of a 15m window, computes the 15m fair value from the 5m market's mid, moved by the gap between the two strikes in units of the Binance {coin} volatility over the time left. Bids on both sides 2c under that fair value, never above the best bid, and keeps a bid while it stays 1 to 3c under fair, while the fair value is 10 to 90c. After a 10 s Binance move above 2.2 bp, it pulls the side the move goes against for 10 s. At most one unpaired {usdc} clip is open, and at most 4 clips per side.",
+      "when": "295 s to 3 s before the end (15m windows only).",
+      "why": "The 5m book has about 2 times the L2 events of the 15m book and runs on the same clock as our orders. The market mid is sharper than our own fair-value models."
+    },
+    "microbid": {
+      "kind": "maker",
+      "title": "Microprice bid",
+      "does": "Computes the microprice from the sizes at the best bid and ask (the size-weighted mid). Bids on both sides one tick under the microprice, never above the best bid: it joins the best bid only when the bid queue is larger than the ask queue (buy pressure), while the microprice is 20 to 80c and the spread is 3c or less. After a 10 s Binance {coin} move above 2.2 bp, it pulls the side the move goes against for 10 s. At most one unpaired {usdc} clip is open, and at most 4 clips per side. {fav_only}",
+      "when": "15 s after the open to 75 s before the end.",
+      "why": "pulsearb replay: joining the best bid lost 34.67 USDC per day, one tick under the microprice made +30.68. Order-flow imbalance (Cont, Kukanov and Stoikov) in rule form. One-day ranking (Oct 14): microbid 5m lost 10.7% per $ under 55c and won 14.3% at 55c or more. Favourite only is a setting of each bot."
+    },
+    "afterbell": {
+      "kind": "maker",
+      "title": "After-the-end winner bid",
+      "does": "After the {coin} {window} market ends, reads the official end TWAP and checks it against all 60 spot reports of the end window. When both name the same winner and the two TWAPs differ by 0.2 bp or more, rests one {usdc} clip at 99c on the winner (one tick under its ask when the ask is 99c or less). Held to resolution.",
+      "when": "From 10 s after the end to 55 s after the end. The rows live 60 s after the end.",
+      "why": "research/other-pathways: the book trades for 1 to 3 minutes after the end, and holders sell the winner at 99c to get cash before the resolution. In the Oct 6 to 12 public fills, maker bids at 99c on the winner made +1.0% per $ on 5m markets, and +1.02% per $ in each of 3 weeks (Sep 15 to Oct 6) with the bid from 10 s after the end."
+    },
+    "staleask": {
+      "kind": "taker",
+      "title": "Stale ask after a Binance move",
+      "does": "Watches the {coin} fair value of the window (TWAP rule, moved by the Binance trade stream, read on every Binance trade). When the fair value of a side rises 5c or more within 1 s, it logs the decision and 162 ms later buys the asks of that side priced at {limit} or lower, up to {usdc}. One buy per side and window (the buys setting allows more, at least buy_gap_s apart, one order row per buy; with alternate on, the sides take turns instead: after an Up buy only Down, then Up), then at least 2 s before the next event on the same side. On 4h markets there is no exchange hold, so paper fills right after the decision. It writes one log line per decision with the reaction delay (Binance trade to order send), the books and the fee. Paper fills on the book 162 ms after the decision; live sends one FAK order at the decision, capped at the same limit. The limit is a setting of each bot (margin_cents, default 3c below fair). With min_gap_cents set, it buys only when the best ask is at least that far under fair at the decision (the live run and the replays make money only on gaps of 12c or more). With min_gap_pct set, a gap also passes when it is at least that share of the ask, (fair − ask) / ask: a 7c gap on a 10c ask is 70%, so cheap asks under the cents gap still buy. With min_ask_age_s set, it buys only when the best ask level has rested in the book at least that long (the fills that paid hit old asks; fresh asks are pulled or taken during the exchange hold). With min_book_events set, it sends no order when the market's book had fewer level changes than that in the last 0.5 s (a quiet book goes with a long hold). With vol_scale set, the fair value uses the measured volatility times that factor (the fair was too sure of itself: 1.4 fitted best on Oct 18 to 21). Paper draws its hold from the live holds seen at the same book activity.",
+      "when": "2 s after the open to 1 s before the end. Runs on every Binance update, not on the 100 ms clock.",
+      "why": "Speed study of the NIULAI4 profile (BTC 5m, Aug 14 to Sep 24): a taker that reacts 100 ms after the Binance trade made 16% per dollar after fees. At 500 ms nothing is left. The log measures the real delay of this box."
+    },
+    "reversebid": {
+      "kind": "maker",
+      "title": "Reverse, as a maker",
+      "does": "Bids at the best bid of the side that lost the previous {coin} {window} window, while that bid is 30 to 70c. One {usdc} clip per window. After a 10 s Binance {coin} move above 2.2 bp against the side, it pulls the bid for 10 s.",
+      "when": "5 s to 60 s after the open.",
+      "why": "One-day ranking (Oct 14): reverse (taker) made +7.2% per $ while its mirror streak made -13.9%. A taker pays about 9% per $ (coinflip). The maker version keeps the rebate. Classic mean reversion between windows."
+    },
+    "staleaskm2": {
+      "kind": "taker",
+      "title": "Stale ask after a Binance move, limit fair minus 2c",
+      "does": "Watches the {coin} fair value of the window (TWAP rule, moved by the Binance trade stream, read on every Binance trade). When the fair value of a side rises 5c or more within 1 s, it logs the decision and 162 ms later buys the asks of that side priced at fair minus 2c or lower, up to {usdc}. One buy per side and window, then at least 2 s before the next event on the same side. It writes one log line per decision with the reaction delay (Binance trade to order send), the books and the fee. Paper fills on the book 162 ms after the decision; live sends one FAK order at the decision, capped at the same limit.",
+      "when": "2 s after the open to 1 s before the end. Runs on every Binance update, not on the 100 ms clock.",
+      "why": "Twin of the stale-ask bot (limit fair minus 3c) with another limit. A replay of 10 days of logged decisions (Oct 14 to 24) did not prove which limit is best; the twins test it forward on the same events, each with a book depth of its own."
+    },
+    "staleaskm1": {
+      "kind": "taker",
+      "title": "Stale ask after a Binance move, limit fair minus 1c",
+      "does": "Watches the {coin} fair value of the window (TWAP rule, moved by the Binance trade stream, read on every Binance trade). When the fair value of a side rises 5c or more within 1 s, it logs the decision and 162 ms later buys the asks of that side priced at fair minus 1c or lower, up to {usdc}. One buy per side and window, then at least 2 s before the next event on the same side. It writes one log line per decision with the reaction delay (Binance trade to order send), the books and the fee. Paper fills on the book 162 ms after the decision; live sends one FAK order at the decision, capped at the same limit.",
+      "when": "2 s after the open to 1 s before the end. Runs on every Binance update, not on the 100 ms clock.",
+      "why": "Twin of the stale-ask bot (limit fair minus 3c) with another limit. A replay of 10 days of logged decisions (Oct 14 to 24) did not prove which limit is best; the twins test it forward on the same events, each with a book depth of its own."
+    },
+    "staleaskm0": {
+      "kind": "taker",
+      "title": "Stale ask after a Binance move, limit fair",
+      "does": "Watches the {coin} fair value of the window (TWAP rule, moved by the Binance trade stream, read on every Binance trade). When the fair value of a side rises 5c or more within 1 s, it logs the decision and 162 ms later buys the asks of that side priced at fair or lower, up to {usdc}. One buy per side and window, then at least 2 s before the next event on the same side. It writes one log line per decision with the reaction delay (Binance trade to order send), the books and the fee. Paper fills on the book 162 ms after the decision; live sends one FAK order at the decision, capped at the same limit.",
+      "when": "2 s after the open to 1 s before the end. Runs on every Binance update, not on the 100 ms clock.",
+      "why": "Twin of the stale-ask bot (limit fair minus 3c) with another limit. A replay of 10 days of logged decisions (Oct 14 to 24) did not prove which limit is best; the twins test it forward on the same events, each with a book depth of its own."
+    },
+    "staleaskp2": {
+      "kind": "taker",
+      "title": "Stale ask after a Binance move, limit fair plus 2c",
+      "does": "Watches the {coin} fair value of the window (TWAP rule, moved by the Binance trade stream, read on every Binance trade). When the fair value of a side rises 5c or more within 1 s, it logs the decision and 162 ms later buys the asks of that side priced at fair plus 2c or lower, up to {usdc}. One buy per side and window, then at least 2 s before the next event on the same side. It writes one log line per decision with the reaction delay (Binance trade to order send), the books and the fee. Paper fills on the book 162 ms after the decision; live sends one FAK order at the decision, capped at the same limit.",
+      "when": "2 s after the open to 1 s before the end. Runs on every Binance update, not on the 100 ms clock.",
+      "why": "Twin of the stale-ask bot (limit fair minus 3c) with another limit. A replay of 10 days of logged decisions (Oct 14 to 24) did not prove which limit is best; the twins test it forward on the same events, each with a book depth of its own."
+    },
+    "protmaker": {
+      "kind": "maker",
+      "title": "Protected maker: bids pulled on each Binance move",
+      "does": "Rests one post-only bid of 5 shares on each side at the best bid, never above the {coin} fair value minus 2c, and only from 10c to 90c. A bid keeps its price (and its place in the queue) while it is not above that cap and within 1c of the lower of the best bid and the cap. Each Binance update checks the bids at once: if the 1 s move is 2 bp or more against a side, or the fair value of that side falls 2c under its value when the bid went in, it cancels that bid and quotes that side again no earlier than 250 ms later. One fill per side and window. Each pull writes a log line with the reason and the time from the Binance receive.",
+      "when": "From 20 s after the open to 30 s before the end.",
+      "why": "strategy-lab/mechanism_protected_maker.md: Polymarket holds every taker order on 5m for 175 ms or more and never holds a cancel. A bid pulled on the move leaves before a taker who reacts to the same move can hit it. Judged by the markout of each fill (400 fills), then by a live probe at 5 shares."
+    },
+    "pairladder": {
+      "kind": "maker",
+      "title": "Pair ladder: bids on both sides under the fair value",
+      "does": "Rests one post-only bid of 5 shares on each side at the best bid, never above the {coin} fair value minus the edge setting (1.5c), from the lowest bid setting (20c) to 95c. A bid keeps its price (and its place in the queue) while it is not above that cap and within 1c of the lower of the best bid and the cap. A side can fill again after each fill, up to the clip setting (4 clips) per window. No bid on a side that holds 10 shares more than the other side, or while the 10 s Binance move against that side is at or above the pull setting (5 bp). Pairs and the leftover leg are held to settlement.",
+      "when": "From 5 s after the open to 30 s before the end.",
+      "why": "strategy-lab/mechanism_fair_pair_ladder.md, from wallet 0x764f (research/trader-764f): bids about 1.4c under a Binance fair value on both sides, 85% of the shares in pairs, bids kept through Binance moves of 2 to 5 bp. Its maker fills made +0.9c per share at settlement (+154 bps per $) in Oct 21 to 27; other makers made -0.03c. Judged by the 60 s markout plus the rebate (400 fills), then by settled P&L."
+    }
+  },
+  "settings": {
+    "min_bid": "It bids only while that best bid is {min_bid_cents}c or more.",
+    "fav_only": "It quotes only the side whose microprice is 55c or more.",
+    "scratch": {
+      "1": "Exit: when a filled side's best bid falls 3c or more under the price paid, and the other side has no fill, it buys the other side at the ask (taker) for the open shares and quotes no more in that window.",
+      "2": "Exit on a move: when a filled side is 3c or more under water at the bid, the other side has no fill, and the 10 s Binance {coin} move above 2.2 bp goes against the filled side, it buys the other side at the ask (taker) for the open shares and quotes no more in that window."
+    }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "_note": "BLS releases for bls_recorder.py (all) and bls_probe.py (entries with a parser and events). time = the release second in UTC (EST = UTC-5 from 2026-11-01). Source: bls.gov/schedule/2026/11_sched.htm, 12_sched.htm, 2027/01_sched.htm (read 2026-11-13). The January event slugs follow the pattern of the December slugs and are not yet listed on Polymarket: check them before a probe run.",
+  "ximpim-2026-10": {
+    "time": "2026-11-17T13:30:00Z", "code": "ximpim", "month": "October", "year": 2026, "title": "U.S. IMPORT AND EXPORT PRICE INDEXES",
+    "paths": {"archive": "https://www.bls.gov/news.release/archives/ximpim_11172026.htm",
+              "nr0": "https://www.bls.gov/news.release/ximpim.nr0.htm",
+              "rss": "https://www.bls.gov/feed/ximpim.rss"},
+    "api_series": ["EIUIR"], "events": {}
+  },
+  "laus-2026-10": {
+    "time": "2026-11-20T15:00:00Z", "code": "laus", "month": "October", "year": 2026, "title": "STATE EMPLOYMENT AND UNEMPLOYMENT",
+    "paths": {"archive": "https://www.bls.gov/news.release/archives/laus_11202026.htm",
+              "nr0": "https://www.bls.gov/news.release/laus.nr0.htm",
+              "rss": "https://www.bls.gov/feed/laus.rss"},
+    "api_series": ["LASST060000000000003"], "events": {}
+  },
+  "jolts-2026-10": {
+    "time": "2026-12-01T15:00:00Z", "code": "jolts", "month": "October", "year": 2026, "title": "JOB OPENINGS AND LABOR TURNOVER",
+    "parser": "bls_jolts",
+    "paths": {"archive": "https://www.bls.gov/news.release/archives/jolts_12012026.htm",
+              "full": "https://www.bls.gov/news.release/jolts.htm"},
+    "recorder_paths": {"nr0": "https://www.bls.gov/news.release/jolts.nr0.htm", "rss": "https://www.bls.gov/feed/jolts.rss"},
+    "api_series": ["JTS000000000000000JOL"],
+    "events": {"jolts-job-openings-october-2026": "jolts_k"}
+  },
+  "empsit-2026-11": {
+    "time": "2026-12-04T13:30:00Z", "code": "empsit", "month": "November", "year": 2026, "title": "THE EMPLOYMENT SITUATION",
+    "parser": "bls_empsit",
+    "paths": {"archive": "https://www.bls.gov/news.release/archives/empsit_12042026.htm",
+              "full": "https://www.bls.gov/news.release/empsit.htm"},
+    "recorder_paths": {"nr0": "https://www.bls.gov/news.release/empsit.nr0.htm", "rss": "https://www.bls.gov/feed/empsit.rss"},
+    "api_series": ["CES0000000001", "LNS14000000"],
+    "events": {"how-many-jobs-added-in-november-2026": "nfp_k", "november-unemployment-rate-2026": "u3"}
+  },
+  "cpi-2026-11": {
+    "time": "2026-12-10T13:30:00Z", "code": "cpi", "month": "November", "year": 2026, "title": "CONSUMER PRICE INDEX",
+    "parser": "bls_cpi",
+    "paths": {"archive": "https://www.bls.gov/news.release/archives/cpi_12102026.htm",
+              "nr0": "https://www.bls.gov/news.release/cpi.nr0.htm"},
+    "recorder_paths": {"full": "https://www.bls.gov/news.release/cpi.htm", "rss": "https://www.bls.gov/feed/cpi.rss"},
+    "api_series": ["CUSR0000SA0", "CUSR0000SA0L1E", "CUUR0000SA0", "CUUR0000SA0L1E"],
+    "events": {"core-cpi-mom-november-2026": "core_mom", "core-cpi-yoy-november-2026": "core_yoy",
+               "november-inflation-us-annual": "cpi_yoy", "november-inflation-us-monthly": "cpi_mom"}
+  },
+  "ppi-2026-11": {
+    "time": "2026-12-15T13:30:00Z", "code": "ppi", "month": "November", "year": 2026, "title": "PRODUCER PRICE INDEXES",
+    "paths": {"archive": "https://www.bls.gov/news.release/archives/ppi_12152026.htm",
+              "nr0": "https://www.bls.gov/news.release/ppi.nr0.htm",
+              "rss": "https://www.bls.gov/feed/ppi.rss"},
+    "api_series": ["WPSFD4"], "events": {}
+  },
+  "ximpim-2026-11": {
+    "time": "2026-12-17T13:30:00Z", "code": "ximpim", "month": "November", "year": 2026, "title": "U.S. IMPORT AND EXPORT PRICE INDEXES",
+    "paths": {"archive": "https://www.bls.gov/news.release/archives/ximpim_12172026.htm",
+              "nr0": "https://www.bls.gov/news.release/ximpim.nr0.htm",
+              "rss": "https://www.bls.gov/feed/ximpim.rss"},
+    "api_series": ["EIUIR"], "events": {}
+  },
+  "laus-2026-11": {
+    "time": "2026-12-18T15:00:00Z", "code": "laus", "month": "November", "year": 2026, "title": "STATE EMPLOYMENT AND UNEMPLOYMENT",
+    "paths": {"archive": "https://www.bls.gov/news.release/archives/laus_12182026.htm",
+              "nr0": "https://www.bls.gov/news.release/laus.nr0.htm",
+              "rss": "https://www.bls.gov/feed/laus.rss"},
+    "api_series": ["LASST060000000000003"], "events": {}
+  },
+  "jolts-2026-11": {
+    "time": "2027-01-05T15:00:00Z", "code": "jolts", "month": "November", "year": 2026, "title": "JOB OPENINGS AND LABOR TURNOVER",
+    "parser": "bls_jolts",
+    "paths": {"archive": "https://www.bls.gov/news.release/archives/jolts_01052027.htm",
+              "full": "https://www.bls.gov/news.release/jolts.htm"},
+    "recorder_paths": {"nr0": "https://www.bls.gov/news.release/jolts.nr0.htm", "rss": "https://www.bls.gov/feed/jolts.rss"},
+    "api_series": ["JTS000000000000000JOL"],
+    "events": {"jolts-job-openings-november-2026": "jolts_k"}
+  },
+  "empsit-2026-12": {
+    "time": "2027-01-08T13:30:00Z", "code": "empsit", "month": "December", "year": 2026, "title": "THE EMPLOYMENT SITUATION",
+    "parser": "bls_empsit",
+    "paths": {"archive": "https://www.bls.gov/news.release/archives/empsit_01082027.htm",
+              "full": "https://www.bls.gov/news.release/empsit.htm"},
+    "recorder_paths": {"nr0": "https://www.bls.gov/news.release/empsit.nr0.htm", "rss": "https://www.bls.gov/feed/empsit.rss"},
+    "api_series": ["CES0000000001", "LNS14000000"],
+    "events": {"how-many-jobs-added-in-december-2026": "nfp_k", "december-unemployment-rate-2026": "u3"}
+  },
+  "cpi-2026-12": {
+    "time": "2027-01-13T13:30:00Z", "code": "cpi", "month": "December", "year": 2026, "title": "CONSUMER PRICE INDEX",
+    "parser": "bls_cpi",
+    "paths": {"archive": "https://www.bls.gov/news.release/archives/cpi_01132027.htm",
+              "nr0": "https://www.bls.gov/news.release/cpi.nr0.htm"},
+    "recorder_paths": {"full": "https://www.bls.gov/news.release/cpi.htm", "rss": "https://www.bls.gov/feed/cpi.rss"},
+    "api_series": ["CUSR0000SA0", "CUSR0000SA0L1E", "CUUR0000SA0", "CUUR0000SA0L1E"],
+    "events": {"core-cpi-mom-december-2026": "core_mom", "core-cpi-yoy-december-2026": "core_yoy",
+               "december-inflation-us-annual": "cpi_yoy", "december-inflation-us-monthly": "cpi_mom"}
+  },
+  "ppi-2026-12": {
+    "time": "2027-01-14T13:30:00Z", "code": "ppi", "month": "December", "year": 2026, "title": "PRODUCER PRICE INDEXES",
+    "paths": {"archive": "https://www.bls.gov/news.release/archives/ppi_01142027.htm",
+              "nr0": "https://www.bls.gov/news.release/ppi.nr0.htm",
+              "rss": "https://www.bls.gov/feed/ppi.rss"},
+    "api_series": ["WPSFD4"], "events": {}
+  },
+  "ximpim-2026-12": {
+    "time": "2027-01-15T13:30:00Z", "code": "ximpim", "month": "December", "year": 2026, "title": "U.S. IMPORT AND EXPORT PRICE INDEXES",
+    "paths": {"archive": "https://www.bls.gov/news.release/archives/ximpim_01152027.htm",
+              "nr0": "https://www.bls.gov/news.release/ximpim.nr0.htm",
+              "rss": "https://www.bls.gov/feed/ximpim.rss"},
+    "api_series": ["EIUIR"], "events": {}
+  }
+}

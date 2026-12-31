@@ -1,0 +1,355 @@
+{
+"source": "box ~/latency-probe/20261116T154211Z/posts.jsonl (live probe 2026-11-16, 50 posts)",
+"rows": [
+{
+"slug": "btc-updown-5m-1794843600",
+"cancel_send_to_cancellation_recv_ms": 39.95,
+"cancel_send_to_book_removed_recv_ms": 49.606,
+"post_send_to_placement_recv_ms": 63.57,
+"decision_to_send_ms": 11.139
+},
+{
+"slug": "btc-updown-5m-1794843900",
+"cancel_send_to_cancellation_recv_ms": 96.389,
+"cancel_send_to_book_removed_recv_ms": 133.891,
+"post_send_to_placement_recv_ms": 526.854,
+"decision_to_send_ms": 35.698
+},
+{
+"slug": "btc-updown-5m-1794843900",
+"cancel_send_to_cancellation_recv_ms": 100.967,
+"cancel_send_to_book_removed_recv_ms": 165.034,
+"post_send_to_placement_recv_ms": 907.31,
+"decision_to_send_ms": 11.897
+},
+{
+"slug": "btc-updown-5m-1794843900",
+"cancel_send_to_cancellation_recv_ms": 326.583,
+"cancel_send_to_book_removed_recv_ms": 427.33,
+"post_send_to_placement_recv_ms": 460.982,
+"decision_to_send_ms": 12.016
+},
+{
+"slug": "btc-updown-5m-1794843900",
+"cancel_send_to_cancellation_recv_ms": 169.195,
+"cancel_send_to_book_removed_recv_ms": 158.951,
+"post_send_to_placement_recv_ms": 127.276,
+"decision_to_send_ms": 6.026
+},
+{
+"slug": "btc-updown-5m-1794843900",
+"cancel_send_to_cancellation_recv_ms": 35.472,
+"cancel_send_to_book_removed_recv_ms": 96.724,
+"post_send_to_placement_recv_ms": 1794.151,
+"decision_to_send_ms": 8.089
+},
+{
+"slug": "btc-updown-5m-1794843900",
+"cancel_send_to_cancellation_recv_ms": 33.87,
+"cancel_send_to_book_removed_recv_ms": 44.061,
+"post_send_to_placement_recv_ms": 54.033,
+"decision_to_send_ms": 12.131
+},
+{
+"slug": "btc-updown-5m-1794844200",
+"cancel_send_to_cancellation_recv_ms": 108.347,
+"cancel_send_to_book_removed_recv_ms": 142.257,
+"post_send_to_placement_recv_ms": 113.457,
+"decision_to_send_ms": 7.02
+},
+{
+"slug": "btc-updown-5m-1794844200",
+"cancel_send_to_cancellation_recv_ms": 76.219,
+"cancel_send_to_book_removed_recv_ms": 84.153,
+"post_send_to_placement_recv_ms": 557.504,
+"decision_to_send_ms": 11.281
+},
+{
+"slug": "btc-updown-5m-1794844200",
+"cancel_send_to_cancellation_recv_ms": 31.914,
+"cancel_send_to_book_removed_recv_ms": 56.572,
+"post_send_to_placement_recv_ms": 314.972,
+"decision_to_send_ms": 5.616
+},
+{
+"slug": "btc-updown-5m-1794844200",
+"cancel_send_to_cancellation_recv_ms": 61.34,
+"cancel_send_to_book_removed_recv_ms": 78.885,
+"post_send_to_placement_recv_ms": 178.462,
+"decision_to_send_ms": 12.272
+},
+{
+"slug": "btc-updown-5m-1794844200",
+"cancel_send_to_cancellation_recv_ms": 32.637,
+"cancel_send_to_book_removed_recv_ms": 67.304,
+"post_send_to_placement_recv_ms": 544.45,
+"decision_to_send_ms": 10.886
+},
+{
+"slug": "btc-updown-5m-1794844500",
+"cancel_send_to_cancellation_recv_ms": 108.751,
+"cancel_send_to_book_removed_recv_ms": 122.304,
+"post_send_to_placement_recv_ms": 235.76,
+"decision_to_send_ms": 7.208
+},
+{
+"slug": "btc-updown-5m-1794844500",
+"cancel_send_to_cancellation_recv_ms": 107.997,
+"cancel_send_to_book_removed_recv_ms": 117.633,
+"post_send_to_placement_recv_ms": 289.185,
+"decision_to_send_ms": 5.296
+},
+{
+"slug": "btc-updown-5m-1794844500",
+"cancel_send_to_cancellation_recv_ms": 44.381,
+"cancel_send_to_book_removed_recv_ms": 106.667,
+"post_send_to_placement_recv_ms": 1034.541,
+"decision_to_send_ms": 10.171
+},
+{
+"slug": "btc-updown-5m-1794844500",
+"cancel_send_to_cancellation_recv_ms": 57.648,
+"cancel_send_to_book_removed_recv_ms": 77.672,
+"post_send_to_placement_recv_ms": 2082.919,
+"decision_to_send_ms": 21.099
+},
+{
+"slug": "btc-updown-5m-1794844500",
+"cancel_send_to_cancellation_recv_ms": 2020.702,
+"cancel_send_to_book_removed_recv_ms": 2027.761,
+"post_send_to_placement_recv_ms": 106.615,
+"decision_to_send_ms": 48.835
+},
+{
+"slug": "btc-updown-5m-1794844500",
+"cancel_send_to_cancellation_recv_ms": 28.964,
+"cancel_send_to_book_removed_recv_ms": 60.267,
+"post_send_to_placement_recv_ms": 126.104,
+"decision_to_send_ms": 11.725
+},
+{
+"slug": "btc-updown-5m-1794844800",
+"cancel_send_to_cancellation_recv_ms": 105.421,
+"cancel_send_to_book_removed_recv_ms": 223.793,
+"post_send_to_placement_recv_ms": 1270.139,
+"decision_to_send_ms": 31.771
+},
+{
+"slug": "btc-updown-5m-1794844800",
+"cancel_send_to_cancellation_recv_ms": 554.593,
+"cancel_send_to_book_removed_recv_ms": 655.25,
+"post_send_to_placement_recv_ms": 1771.043,
+"decision_to_send_ms": 106.505
+},
+{
+"slug": "btc-updown-5m-1794844800",
+"cancel_send_to_cancellation_recv_ms": 98.976,
+"cancel_send_to_book_removed_recv_ms": 137.71,
+"post_send_to_placement_recv_ms": 257.095,
+"decision_to_send_ms": 6.739
+},
+{
+"slug": "btc-updown-5m-1794844800",
+"cancel_send_to_cancellation_recv_ms": 607.13,
+"cancel_send_to_book_removed_recv_ms": 614.862,
+"post_send_to_placement_recv_ms": 268.186,
+"decision_to_send_ms": 6.996
+},
+{
+"slug": "btc-updown-5m-1794844800",
+"cancel_send_to_cancellation_recv_ms": 308.495,
+"cancel_send_to_book_removed_recv_ms": 313.201,
+"post_send_to_placement_recv_ms": 146.466,
+"decision_to_send_ms": 24.808
+},
+{
+"slug": "btc-updown-5m-1794844800",
+"cancel_send_to_cancellation_recv_ms": 151.261,
+"cancel_send_to_book_removed_recv_ms": 165.641,
+"post_send_to_placement_recv_ms": 322.4,
+"decision_to_send_ms": 19.173
+},
+{
+"slug": "btc-updown-5m-1794845100",
+"cancel_send_to_cancellation_recv_ms": 1483.635,
+"cancel_send_to_book_removed_recv_ms": 1333.683,
+"post_send_to_placement_recv_ms": 340.24,
+"decision_to_send_ms": 26.864
+},
+{
+"slug": "btc-updown-5m-1794845100",
+"cancel_send_to_cancellation_recv_ms": 52.455,
+"cancel_send_to_book_removed_recv_ms": 73.245,
+"post_send_to_placement_recv_ms": 1655.459,
+"decision_to_send_ms": 8.216
+},
+{
+"slug": "btc-updown-5m-1794845100",
+"cancel_send_to_cancellation_recv_ms": 137.161,
+"cancel_send_to_book_removed_recv_ms": 207.511,
+"post_send_to_placement_recv_ms": 517.162,
+"decision_to_send_ms": 7.799
+},
+{
+"slug": "btc-updown-5m-1794845100",
+"cancel_send_to_cancellation_recv_ms": 267.298,
+"cancel_send_to_book_removed_recv_ms": 270.014,
+"post_send_to_placement_recv_ms": 597.074,
+"decision_to_send_ms": 25.793
+},
+{
+"slug": "btc-updown-5m-1794845100",
+"cancel_send_to_cancellation_recv_ms": 117.844,
+"cancel_send_to_book_removed_recv_ms": 236.366,
+"post_send_to_placement_recv_ms": 217.88,
+"decision_to_send_ms": 8.912
+},
+{
+"slug": "btc-updown-5m-1794845100",
+"cancel_send_to_cancellation_recv_ms": 170.665,
+"cancel_send_to_book_removed_recv_ms": 183.296,
+"post_send_to_placement_recv_ms": 113.825,
+"decision_to_send_ms": 8.069
+},
+{
+"slug": "btc-updown-5m-1794845400",
+"cancel_send_to_cancellation_recv_ms": 40.57,
+"cancel_send_to_book_removed_recv_ms": 66.262,
+"post_send_to_placement_recv_ms": 685.329,
+"decision_to_send_ms": 6.882
+},
+{
+"slug": "btc-updown-5m-1794845400",
+"cancel_send_to_cancellation_recv_ms": 139.804,
+"cancel_send_to_book_removed_recv_ms": 171.42,
+"post_send_to_placement_recv_ms": 473.41,
+"decision_to_send_ms": 12.916
+},
+{
+"slug": "btc-updown-5m-1794845400",
+"cancel_send_to_cancellation_recv_ms": 116.049,
+"cancel_send_to_book_removed_recv_ms": 532.27,
+"post_send_to_placement_recv_ms": 268.458,
+"decision_to_send_ms": 10.525
+},
+{
+"slug": "btc-updown-5m-1794845400",
+"cancel_send_to_cancellation_recv_ms": 34.973,
+"cancel_send_to_book_removed_recv_ms": 41.219,
+"post_send_to_placement_recv_ms": 28.582,
+"decision_to_send_ms": 11.629
+},
+{
+"slug": "btc-updown-5m-1794845700",
+"cancel_send_to_cancellation_recv_ms": 648.562,
+"cancel_send_to_book_removed_recv_ms": 595.181,
+"post_send_to_placement_recv_ms": 555.531,
+"decision_to_send_ms": 34.07
+},
+{
+"slug": "btc-updown-5m-1794845700",
+"cancel_send_to_cancellation_recv_ms": 94.098,
+"cancel_send_to_book_removed_recv_ms": 105.608,
+"post_send_to_placement_recv_ms": 406.857,
+"decision_to_send_ms": 11.166
+},
+{
+"slug": "btc-updown-5m-1794845700",
+"cancel_send_to_cancellation_recv_ms": 1129.067,
+"cancel_send_to_book_removed_recv_ms": 1140.259,
+"post_send_to_placement_recv_ms": 270.707,
+"decision_to_send_ms": 11.544
+},
+{
+"slug": "btc-updown-5m-1794845700",
+"cancel_send_to_cancellation_recv_ms": 27.369,
+"cancel_send_to_book_removed_recv_ms": 32.148,
+"post_send_to_placement_recv_ms": 41.098,
+"decision_to_send_ms": 22.841
+},
+{
+"slug": "btc-updown-5m-1794846000",
+"cancel_send_to_cancellation_recv_ms": 99.181,
+"cancel_send_to_book_removed_recv_ms": 106.803,
+"post_send_to_placement_recv_ms": 576.057,
+"decision_to_send_ms": 3.611
+},
+{
+"slug": "btc-updown-5m-1794846000",
+"cancel_send_to_cancellation_recv_ms": 378.537,
+"cancel_send_to_book_removed_recv_ms": 378.085,
+"post_send_to_placement_recv_ms": 343.987,
+"decision_to_send_ms": 8.536
+},
+{
+"slug": "btc-updown-5m-1794846000",
+"cancel_send_to_cancellation_recv_ms": 76.239,
+"cancel_send_to_book_removed_recv_ms": 172.19,
+"post_send_to_placement_recv_ms": 247.371,
+"decision_to_send_ms": 17.779
+},
+{
+"slug": "btc-updown-5m-1794846000",
+"cancel_send_to_cancellation_recv_ms": 58.213,
+"cancel_send_to_book_removed_recv_ms": 86.807,
+"post_send_to_placement_recv_ms": 447.124,
+"decision_to_send_ms": 17.822
+},
+{
+"slug": "btc-updown-5m-1794846300",
+"cancel_send_to_cancellation_recv_ms": 114.596,
+"cancel_send_to_book_removed_recv_ms": 120.166,
+"post_send_to_placement_recv_ms": 323.038,
+"decision_to_send_ms": 14.248
+},
+{
+"slug": "btc-updown-5m-1794846300",
+"cancel_send_to_cancellation_recv_ms": 47.589,
+"cancel_send_to_book_removed_recv_ms": 60.579,
+"post_send_to_placement_recv_ms": 300.202,
+"decision_to_send_ms": 8.263
+},
+{
+"slug": "btc-updown-5m-1794846300",
+"cancel_send_to_cancellation_recv_ms": 134.224,
+"cancel_send_to_book_removed_recv_ms": 361.173,
+"post_send_to_placement_recv_ms": 1386.145,
+"decision_to_send_ms": 4.237
+},
+{
+"slug": "btc-updown-5m-1794846300",
+"cancel_send_to_cancellation_recv_ms": 45.201,
+"cancel_send_to_book_removed_recv_ms": 49.305,
+"post_send_to_placement_recv_ms": 76.242,
+"decision_to_send_ms": 11.446
+},
+{
+"slug": "btc-updown-5m-1794846300",
+"cancel_send_to_cancellation_recv_ms": 50.032,
+"cancel_send_to_book_removed_recv_ms": 74.559,
+"post_send_to_placement_recv_ms": 254.785,
+"decision_to_send_ms": 13.398
+},
+{
+"slug": "btc-updown-5m-1794846600",
+"cancel_send_to_cancellation_recv_ms": 86.698,
+"cancel_send_to_book_removed_recv_ms": 106.7,
+"post_send_to_placement_recv_ms": 971.772,
+"decision_to_send_ms": 8.569
+},
+{
+"slug": "btc-updown-5m-1794846600",
+"cancel_send_to_cancellation_recv_ms": 227.094,
+"cancel_send_to_book_removed_recv_ms": 232.463,
+"post_send_to_placement_recv_ms": 299.703,
+"decision_to_send_ms": 15.045
+},
+{
+"slug": "btc-updown-5m-1794846600",
+"cancel_send_to_cancellation_recv_ms": 94.811,
+"cancel_send_to_book_removed_recv_ms": 114.057,
+"post_send_to_placement_recv_ms": 749.136,
+"decision_to_send_ms": 6.079
+}
+]
+}

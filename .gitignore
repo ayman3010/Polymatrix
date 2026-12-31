@@ -1,0 +1,136 @@
+# Environment variables
+.env
+.env.local
+.env.*.local
+.dbenv
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+/lib/
+/lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Generated build and workflow files
+*.log
+*.tmp
+.cre_build_tmp.js
+
+# Logs
+logs/
+
+# Misc
+.cursor/
+
+server/public
+vite.config.ts.*
+*.tar.gz
+.venv
+.venv-*/
+
+# Ignore all CSV files in backtesting and its subdirectories
+server/backtesting/**/*.csv
+server/backtesting/*.csv
+research/**/*.csv
+# Fair-value test replay and scores: rebuilt by research/fair-value/collect.py and analyze.py
+research/fair-value/out/
+# Except generated coin feature datasets (allow version control)
+!server/backtesting/coin_feature_datasets/
+!server/backtesting/coin_feature_datasets/**/*.csv
+start.sh
+
+server/backtesting/server/backtesting/artifacts/crypto_5m_models/*.joblib
+
+server/_workers/model_artifacts/5m_crypto_model_btc_gb.joblib
+server/_workers/model_artifacts/5m_crypto_model_eth_gb.joblib
+server/_workers/model_artifacts/5m_crypto_model_sol_gb.joblib
+server/_workers/model_artifacts/5m_crypto_model_xrp_gb.joblib
+
+# Local datasets, audit extracts, HTTP extensions, and reproducible run outputs
+data/
+# recorder fallback for PMData: scripts/recorder_to_pmdata.py rebuilds it from the SanDisk recorder files
+server/backtesting/data/recorder_pmdata
+server/backtesting/results/
+server/backtesting/crypto_prices_history.zip
+*.parquet
+
+# Stale-ask paper bot log (written on the box; see deploy/box/stale_ask_report.py)
+stale_ask_fills.jsonl
+perf_probe.jsonl
+order_events/
+
+# Claude Code local settings (the Mac copies .claude/mac-remote-control.settings.json here)
+.claude/settings.local.json
+.env.*
+**/.envrc
+!.env.example
+.dbenv*
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.kdbx
+*.gpg
+*.pgpass
+*.ovpn
+id_rsa*
+id_ed25519*
+credentials*.json
+secrets.*
+.npmrc
+.netrc
+.claude/
+.agents/
+*.jsonl
+*.sql.gz
+*.csv.gz
+*.tar
+*.zip
+*.har
+*.db*
+my-wallet*
+/research/
+/research-tmp*/
+/artifacts/
+/order_events/
+/server/backtesting/results/

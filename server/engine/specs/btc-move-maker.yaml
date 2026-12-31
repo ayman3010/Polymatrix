@@ -1,0 +1,12 @@
+# Example spec (docs/engine_plan.md section 3). Not loaded by any running service: the BTC move maker still runs in
+# the order-book worker until its cutover (step 7, owner command).
+id: btc-move-maker            # shared bot_key, also written to strategy_instance a742354e
+rule: signalbid@v6            # module + commit hash, frozen
+market: {source: updown, coins: [btc], interval: 5m, band: [0.10, 0.90]}
+step_on: [binance_trade, book]
+params: {move_bp: 2.7, move_s: 1.0, hold_s: 30, cancel_bp: 1.0, max_fills: 1}
+size: {shares: 5}
+engine: {fast: true, live_allowed: true, max_places: 150, replace_gap_s: 0, ghost_s: 0, recover: false}
+risk: {stop_usd: 22.5, max_fills_day: 36, market_cap: auto, opening_pnl: -5.55}
+modes: {live: true, paper_twin: true}
+fill_model: {version: fm-2026-11-20, delay_table: signalbid/first_post}   # frozen for this stage
